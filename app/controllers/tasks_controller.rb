@@ -6,7 +6,7 @@ class TasksController < ApplicationController
     @tasks = Task.all
 
     render json: @tasks
-  end
+  endg
 
   # GET /tasks/1
   def show
