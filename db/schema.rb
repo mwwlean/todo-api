@@ -10,12 +10,48 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_15_075246) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_15_122201) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
+  create_table "boards", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "columns", force: :cascade do |t|
+    t.bigint "board_id", null: false
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.integer "position"
+    t.datetime "updated_at", null: false
+    t.index ["board_id"], name: "index_columns_on_board_id"
+  end
+
   create_table "tasks", force: :cascade do |t|
+    t.bigint "column_id", null: false
     t.boolean "completed"
     t.datetime "created_at", null: false
     t.text "description"
+    t.date "due_date"
+    t.integer "position"
+    t.integer "priority"
     t.string "title"
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
+    t.index ["column_id"], name: "index_tasks_on_column_id"
+    t.index ["user_id"], name: "index_tasks_on_user_id"
   end
+
+  create_table "users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email"
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "columns", "boards"
+  add_foreign_key "tasks", "columns"
+  add_foreign_key "tasks", "users"
 end

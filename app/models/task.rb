@@ -1,3 +1,6 @@
 class Task < ApplicationRecord
-    validates :title, presence: true
+  belongs_to :column
+  belongs_to :user, optional: true
+  validates :title, presence: true
+  validates :position, presence: true
 end
