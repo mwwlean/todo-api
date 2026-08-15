@@ -12,7 +12,7 @@ class TasksControllerTest < ActionDispatch::IntegrationTest
 
   test "should create task" do
     assert_difference("Task.count") do
-      post tasks_url, params: { task: { completed: @task.completed, title: @task.title } }, as: :json
+      post tasks_url, params: { task: { completed: @task.completed, title: @task.title, column_id: @task.column_id, position: @task.position } }, as: :json
     end
 
     assert_response :created
