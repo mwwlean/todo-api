@@ -3,7 +3,11 @@
 one:
   title: MyString
   completed: false
+  column: one
+  position: 1
 
 two:
   title: MyString
   completed: false
+  column: two
+  position: 1
